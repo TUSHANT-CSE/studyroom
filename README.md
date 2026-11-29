@@ -9,12 +9,9 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 
 ## Cinematic intro
 
-<video controls playsinline preload="metadata" poster="docs/studyroom-light-hero-poster.jpg" width="100%">
-  <source src="docs/studyroom-light-hero.mp4" type="video/mp4">
-  Your browser does not support embedded video. <a href="docs/studyroom-light-hero-poster.jpg">View the poster</a> or <a href="docs/studyroom-light-hero.mp4">watch the intro</a>.
-</video>
+[![Watch the 28-second StudyRoom cinematic intro](docs/studyroom-light-hero-poster.jpg)](docs/studyroom-light-hero.mp4)
 
-[Watch the 28-second, 1080p cinematic intro](docs/studyroom-light-hero.mp4) and [open the corrected interactive light-beam showcase](docs/studyroom-light-beam-hero.html).
+[Watch the 28-second, 1080p cinematic intro](docs/studyroom-light-hero.mp4) and [view the corrected light-beam showcase source](docs/studyroom-light-beam-hero.html).
 
 ## Features
 
@@ -78,7 +75,7 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 - **Live app:** https://studyroom-gilt.vercel.app/login
 - **API backend:** https://studyroom-capstone.onrender.com
 - **GitHub:** https://github.com/TUSHANT-CSE/studyroom
-- **Light-beam hero:** [Open the interactive six-screen showcase](docs/studyroom-light-beam-hero.html)
+- **Light-beam hero:** [View the corrected six-screen showcase source](docs/studyroom-light-beam-hero.html)
 
 ### Demo login
 

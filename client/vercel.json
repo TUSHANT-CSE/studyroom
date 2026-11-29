@@ -6,6 +6,14 @@
       "destination": "/api/proxy?path=api/:path*"
     },
     {
+      "source": "/socket.io",
+      "destination": "/api/proxy?path=socket.io/"
+    },
+    {
+      "source": "/socket.io/",
+      "destination": "/api/proxy?path=socket.io/"
+    },
+    {
       "source": "/socket.io/:path*",
       "destination": "/api/proxy?path=socket.io/:path*"
     },
