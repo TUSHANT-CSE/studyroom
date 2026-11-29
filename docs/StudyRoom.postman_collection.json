@@ -1,0 +1,311 @@
+{
+  "info": {
+    "name": "StudyRoom Capstone API",
+    "description": "REST API collection for StudyRoom, MERN Capstone Project 15 by Tushant Yadav (2501730294). Refresh tokens are stored in Postman's cookie jar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "roomId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "roomCode",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.success) {",
+              "  pm.collectionVariables.set('accessToken', body.data.accessToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tushant Yadav\",\n  \"projectId\": \"2501730294\",\n  \"password\": \"StudyRoom@2026\",\n  \"color\": \"#7C5CFC\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.success) {",
+              "  pm.collectionVariables.set('accessToken', body.data.accessToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"projectId\": \"2501730294\",\n  \"password\": \"StudyRoom@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Refresh access token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.success) {",
+              "  pm.collectionVariables.set('accessToken', body.data.accessToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Current user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "Update profile",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/auth/profile",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tushant Yadav\",\n  \"currentSubject\": \"Operating Systems\",\n  \"color\": \"#7C5CFC\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    },
+    {
+      "name": "List rooms",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms"
+      }
+    },
+    {
+      "name": "Create room",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.success) {",
+              "  pm.collectionVariables.set('roomId', body.data._id);",
+              "  pm.collectionVariables.set('roomCode', body.data.code);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Operating Systems Sprint\",\n  \"description\": \"Two focused chapters before the quiz.\",\n  \"isPublic\": false,\n  \"focusMinutes\": 25,\n  \"breakMinutes\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Join room",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.success) {",
+              "  pm.collectionVariables.set('roomId', body.data._id);",
+              "  pm.collectionVariables.set('roomCode', body.data.code);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms/join",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{roomCode}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Room details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}"
+      }
+    },
+    {
+      "name": "Room messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}/messages"
+      }
+    },
+    {
+      "name": "Weekly room leaderboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}/leaderboard"
+      }
+    },
+    {
+      "name": "Start focus timer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}/timer/start",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"focus\",\n  \"minutes\": 25\n}"
+        }
+      }
+    },
+    {
+      "name": "Stop timer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}/timer/stop"
+      }
+    },
+    {
+      "name": "Leave room",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms/{{roomId}}/leave"
+      }
+    },
+    {
+      "name": "Study history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/study/history"
+      }
+    },
+    {
+      "name": "Study statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/study/stats"
+      }
+    }
+  ]
+}

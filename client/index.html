@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="emerald">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080B09" />
+    <meta name="description" content="StudyRoom — a focused, collaborative study space for the StudyRoom MERN capstone." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>StudyRoom · Focus together</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('studyroom.theme') || 'dark';
+        const theme = savedTheme === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : savedTheme;
+        const savedAccent = localStorage.getItem('studyroom.accent') || 'emerald';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.accent = ['emerald', 'jade', 'champagne'].includes(savedAccent)
+          ? savedAccent
+          : 'emerald';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

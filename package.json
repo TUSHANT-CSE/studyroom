@@ -1,0 +1,24 @@
+{
+  "name": "studyroom-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyRoom virtual study rooms for Tushant Yadav (2501730294), MERN Capstone Project 15.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "start": "npm start -w server",
+    "build": "npm run build -w client",
+    "test": "npm test -w server",
+    "seed": "npm run seed -w server",
+    "check": "npm run check -w server && npm run build -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
