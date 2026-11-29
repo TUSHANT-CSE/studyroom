@@ -6,9 +6,11 @@
 
 ## Google Form links
 
-- [ ] GitHub repository link
-- [ ] Live deployment link
+- [x] GitHub repository link — https://github.com/TUSHANT-CSE/studyroom
+- [x] Live deployment link — https://studyroom-gilt.vercel.app/login
 - [ ] LinkedIn post link
+
+Demo login: host `2501730294` or member `2501730001`, password `StudyRoom@2026`.
 
 ## Required repository deliverables
 
@@ -17,8 +19,11 @@
 - [x] Postman collection for all APIs
 - [x] Database schema / ER diagram
 - [x] Screenshots of desktop and mobile UI
-- [ ] Regular Git commits
+- [x] Regular Git commits
 - [x] `.env.example` with no real secrets committed
+- [x] 1080p cinematic intro video with poster frame
+- [x] Corrected interactive light-beam HTML showcase
+- [x] Product walkthrough video
 
 ## Demo verification
 

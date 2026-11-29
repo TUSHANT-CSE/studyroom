@@ -7,6 +7,15 @@
 
 StudyRoom helps students focus together. Create a room, share its invite code, see who is online, follow a shared Pomodoro timer, chat briefly, and review weekly focus hours.
 
+## Cinematic intro
+
+<video controls playsinline preload="metadata" poster="docs/studyroom-light-hero-poster.jpg" width="100%">
+  <source src="docs/studyroom-light-hero.mp4" type="video/mp4">
+  Your browser does not support embedded video. <a href="docs/studyroom-light-hero-poster.jpg">View the poster</a> or <a href="docs/studyroom-light-hero.mp4">watch the intro</a>.
+</video>
+
+[Watch the 28-second, 1080p cinematic intro](docs/studyroom-light-hero.mp4) and [open the corrected interactive light-beam showcase](docs/studyroom-light-beam-hero.html).
+
 ## Features
 
 - Secure registration and login with bcrypt and JWT access/refresh tokens
@@ -60,13 +69,14 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 | --- | --- |
 | ![Nova, the built-in StudyRoom guide](docs/nova-assistant.png) | ![StudyRoom mobile focus room](docs/room-mobile.png) |
 
-## Demo video
+## Product walkthrough
 
 [Watch the 28-second StudyRoom capstone walkthrough](docs/studyroom-demo.mp4) — dashboard, live focus room, editorial history, Nova onboarding, and mobile layouts.
 
 ## Live demo
 
-- **Live app:** https://studyroom-capstone.onrender.com
+- **Live app:** https://studyroom-gilt.vercel.app/login
+- **API backend:** https://studyroom-capstone.onrender.com
 - **GitHub:** https://github.com/TUSHANT-CSE/studyroom
 - **Light-beam hero:** [Open the interactive six-screen showcase](docs/studyroom-light-beam-hero.html)
 
@@ -95,6 +105,7 @@ The included Render Blueprint is configured as a zero-credential capstone demo a
 ```text
 studyroom/
 ├── client/                 # React frontend
+│   ├── api/                # Vercel same-origin proxy
 │   ├── src/
 │   │   ├── api/            # Fetch wrapper and auth refresh
 │   │   ├── components/     # Reusable interface components
@@ -120,6 +131,9 @@ studyroom/
 │   ├── postman-guide.md
 │   ├── submission-checklist.md
 │   ├── studyroom-demo.mp4
+│   ├── studyroom-light-hero.mp4
+│   ├── studyroom-light-hero-poster.jpg
+│   ├── studyroom-light-beam-hero.html
 │   └── StudyRoom.postman_collection.json
 ├── server/docs/API.md     # Endpoint and socket documentation
 ├── render.yaml            # Backend deployment blueprint
@@ -271,7 +285,7 @@ The ambient background layers an optimized WebP with a responsive Canvas 2D nebu
 
 ## Deployment
 
-The repository includes a Render blueprint for the Node server and a Vercel SPA configuration for the React client. Set the MongoDB URI, both JWT secrets, and the exact frontend URL in the hosting environment. Deploy the backend first, then set `VITE_API_URL` on the frontend to the deployed API URL and rebuild.
+The live capstone uses Vercel for the React client and Render for the Express API and Socket.IO backend. `client/vercel.json` proxies `/api` and `/socket.io` to Render so the browser stays on the submitted Vercel origin. The included Render Blueprint provides the zero-credential demo database and runtime JWT secrets; for persistent production, use MongoDB Atlas and set both JWT secrets plus the exact Vercel `CLIENT_URL` on the backend.
 
 ## Data and security notes
 
