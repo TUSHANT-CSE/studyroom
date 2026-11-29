@@ -19,10 +19,11 @@ export function SocketProvider({ children }) {
 
     let active = true;
     setStatus('connecting');
+    const preferPolling = !API_BASE && window.location.hostname.endsWith('.vercel.app');
     const connection = io(API_BASE || undefined, {
       auth: { token },
       withCredentials: true,
-      transports: ['websocket', 'polling'],
+      transports: preferPolling ? ['polling', 'websocket'] : ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: Infinity,
       reconnectionDelay: 900,

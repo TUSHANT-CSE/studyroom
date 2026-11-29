@@ -5,16 +5,17 @@ The repository includes two deployment modes:
 - **Zero-credential capstone demo:** the included `render.yaml` runs Express in production mode through `scripts/start-render.mjs`, which starts MongoDB Memory Server and seeds the demo accounts. Data resets when the free service restarts or spins down.
 - **Persistent production:** use MongoDB Atlas, keep `NODE_ENV=production`, provide the database and JWT secrets described below, and use the normal `npm start` command.
 
-Render builds the React client and serves it from the Express server, so the GitHub repository, API, Socket.IO connection, and live UI all work from one public URL.
+The submitted capstone uses **Vercel for the React client** and **Render for the Express API and Socket.IO backend**. `client/vercel.json` proxies `/api` and `/socket.io` requests to Render, so the browser stays on the submitted Vercel origin. Render can still serve the built React client when a single-service deployment is preferred.
 
 ## 1. Included live demo
 
 The approved capstone deployment is available at:
 
-- Live app: https://studyroom-capstone.onrender.com
+- Live app: https://studyroom-gilt.vercel.app/login
+- API backend: https://studyroom-capstone.onrender.com
 - GitHub: https://github.com/TUSHANT-CSE/studyroom
 
-The Blueprint installs development dependencies for the Vite build, caches the MongoDB Memory Server binary, and starts the production Express server through the demo launcher. The launcher seeds the documented demo accounts and serves the built React app. The health check is `/api/health`.
+The Vercel project deploys from the `client` directory. The Blueprint installs development dependencies for the Vite build, caches the MongoDB Memory Server binary, and starts the production Express server through the demo launcher. The launcher seeds the documented demo accounts. The health check is `/api/health`, available directly on Render or through the Vercel proxy.
 
 ## 2. Create a persistent MongoDB database
 
@@ -39,15 +40,15 @@ Never commit the connection string.
    | `MONGO_URI` | Your Atlas connection string |
    | `JWT_ACCESS_SECRET` | A long random secret |
    | `JWT_REFRESH_SECRET` | A different long random secret |
-   | `CLIENT_URL` | The exact Render service URL |
+   | `CLIENT_URL` | `https://studyroom-gilt.vercel.app` |
    | `APP_TIMEZONE` | Optional IANA timezone; defaults to `Asia/Kolkata` |
    | `DEMO_PASSWORD` | Optional; required only if seeding production demo data |
 
 5. Deploy and wait for the health check at `/api/health` to pass.
-6. Open the generated `https://...onrender.com` URL.
-7. Add that exact URL as `CLIENT_URL` and redeploy once if it was not available during the first deployment.
+6. In Vercel, import the same GitHub repository with `client` as the root directory and keep the included `client/vercel.json`.
+7. Confirm `/api/health` works through the Vercel domain, then verify login and Socket.IO from the live app.
 
-The build command installs workspace development dependencies for Vite and builds React. The start command launches Express, which serves `client/dist` and the Socket.IO endpoint.
+The build command installs workspace development dependencies for Vite and builds React. The start command launches Express, which exposes the API and Socket.IO endpoint; the included Render wrapper can also serve `client/dist` for a single-service fallback.
 
 ## 4. Optional demo data
 
@@ -59,7 +60,7 @@ npm run seed
 
 This creates the two documented demo users, the public **Late Night Legends** room, sample chat, and completed sessions. Do not use the local fallback demo password in production.
 
-## 4. Verify the live submission
+## 5. Verify the live submission
 
 - [ ] `/api/health` returns `status: ok`
 - [ ] Registration and login work
@@ -71,6 +72,20 @@ This creates the two documented demo users, the public **Late Night Legends** ro
 - [ ] Mobile navigation and chat remain usable
 - [ ] No secrets appear in the GitHub repository
 
-## Optional split deployment
+## 6. Vercel and Render routing
 
-A separate Vercel frontend is supported by `client/vercel.json`. If used, set the Vercel project's root directory to `client`, set `VITE_API_URL` to the deployed Express origin without a trailing slash, set `CLIENT_URL` on the backend to the exact Vercel URL, and redeploy both services.
+The committed Vercel configuration keeps API and Socket.IO traffic on the same public origin:
+
+```json
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/proxy?path=:path*" },
+    { "source": "/socket.io/:path*", "destination": "/api/proxy?path=socket.io/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+```
+
+`client/api/proxy.js` forwards only `/api` and `/socket.io` paths to the fixed Render origin, replaces the request `Origin` with the backend's allowed origin, preserves refresh cookies, and returns the upstream status and body. Socket.IO starts with polling on Vercel and can upgrade to WebSocket when the platform supports it.
+
+Do not set `VITE_API_URL` for this deployment. The client intentionally uses same-origin requests so refresh cookies remain on the Vercel domain. If the backend origin changes, update the proxy constant and the backend `CLIENT_URL`, then redeploy.

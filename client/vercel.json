@@ -1,33 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
-    { "src": "/assets/(.*)", "dest": "/assets/$1" },
-    { "src": "/images/(.*)", "dest": "/images/$1" },
-    { "src": "/favicon.svg", "dest": "/favicon.svg" },
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "https://studyroom-capstone.onrender.com/api/$1",
-      "transforms": [
-        {
-          "type": "request.headers",
-          "op": "set",
-          "target": { "key": "origin" },
-          "args": "https://studyroom-capstone.onrender.com"
-        }
-      ]
+      "source": "/api/:path*",
+      "destination": "/api/proxy?path=:path*"
     },
     {
-      "src": "/socket.io/(.*)",
-      "dest": "https://studyroom-capstone.onrender.com/socket.io/$1",
-      "transforms": [
-        {
-          "type": "request.headers",
-          "op": "set",
-          "target": { "key": "origin" },
-          "args": "https://studyroom-capstone.onrender.com"
-        }
-      ]
+      "source": "/socket.io/:path*",
+      "destination": "/api/proxy?path=socket.io/:path*"
     },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
