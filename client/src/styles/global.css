@@ -1814,6 +1814,26 @@ main:focus {
 }
 
 @media (max-width: 480px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .music-toggle.is-compact {
+    justify-content: center;
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .header-actions .music-toggle.is-compact .music-toggle-label,
+  .header-actions .music-toggle.is-compact .music-equalizer {
+    display: none;
+  }
+
   .logo-type {
     font-size: 1.05rem;
   }

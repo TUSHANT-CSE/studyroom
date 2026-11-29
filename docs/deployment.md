@@ -79,7 +79,9 @@ The committed Vercel configuration keeps API and Socket.IO traffic on the same p
 ```json
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/proxy?path=:path*" },
+    { "source": "/api/:path*", "destination": "/api/proxy?path=api/:path*" },
+    { "source": "/socket.io", "destination": "/api/proxy?path=socket.io/" },
+    { "source": "/socket.io/", "destination": "/api/proxy?path=socket.io/" },
     { "source": "/socket.io/:path*", "destination": "/api/proxy?path=socket.io/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
