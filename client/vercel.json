@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://studyroom-capstone.onrender.com/api/:path*"
+    },
+    {
+      "source": "/socket.io/:path*",
+      "destination": "https://studyroom-capstone.onrender.com/socket.io/:path*"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
