@@ -47,7 +47,6 @@ export default async function handler(request, response) {
       headers.set(key, value);
     }
   }
-  headers.set('origin', upstreamOrigin);
 
   let body;
   if (!['GET', 'HEAD'].includes(request.method)) {

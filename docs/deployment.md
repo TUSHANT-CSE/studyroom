@@ -86,6 +86,6 @@ The committed Vercel configuration keeps API and Socket.IO traffic on the same p
 }
 ```
 
-`client/api/proxy.js` forwards only `/api` and `/socket.io` paths to the fixed Render origin, replaces the request `Origin` with the backend's allowed origin, preserves refresh cookies, and returns the upstream status and body. Socket.IO starts with polling on Vercel and can upgrade to WebSocket when the platform supports it.
+`client/api/proxy.js` forwards only `/api` and `/socket.io` paths to the fixed Render origin, removes the browser `Origin` header so the backend accepts the trusted server-to-server request, preserves refresh cookies, and returns the upstream status and body. Socket.IO starts with polling on Vercel and can upgrade to WebSocket when the platform supports it.
 
 Do not set `VITE_API_URL` for this deployment. The client intentionally uses same-origin requests so refresh cookies remain on the Vercel domain. If the backend origin changes, update the proxy constant and the backend `CLIENT_URL`, then redeploy.
