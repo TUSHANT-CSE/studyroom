@@ -85,6 +85,16 @@ Demo login: host `2501730294` or member `2501730001`, password `StudyRoom@2026`.
 - An expired access token and missing refresh cookie returned cleanly to the login page without triggering the fatal error boundary.
 - Screenshots: [desktop dashboard](../docs/dashboard-desktop.png), [mobile dashboard](../docs/dashboard-mobile.png), [desktop room](../docs/room-desktop.png), [mobile room](../docs/room-mobile.png), [desktop history](../docs/history-desktop.png), [mobile history](../docs/history-mobile.png), [Nova onboarding guide](../docs/nova-assistant.png), [focus toolkit](../docs/focus-toolkit.png), [mobile focus toolkit](../docs/focus-toolkit-mobile.png), [haptic controls](../docs/focus-haptics.png), [mobile haptic controls](../docs/focus-haptics-mobile.png).
 
+## Verification record — 2026-11-30
+
+- Final `npm test`: 14/14 integration tests passed; `npm run check` and the production client build passed.
+- The submitted Vercel alias `https://studyroom-gilt.vercel.app` points to the final Ready production deployment.
+- Live `/api/health` returned 200; host and member logins returned 200 with the correct roles; refresh rotation returned 200 with a new access token and refresh cookie.
+- Socket.IO returned a valid Engine.IO handshake, and browser polling requests with session IDs returned 200. The deployed room showed one member online, accepted a chat message, and reported no offline state.
+- The deployed host timer started, counted down from the server-synchronized state, and stopped successfully.
+- The live dashboard and room were checked at a 349px mobile viewport with no horizontal overflow after the compact header fix; the mobile music control measured 38×38.
+- The GitHub README cinematic poster loaded at 1280×720 and linked to the 1080p MP4. The corrected light-beam HTML loaded all six screenshots, and canvas checksums changed across a 2.6-second interval, confirming the particle animation continued advancing.
+
 ## Viva preparation
 
 Be ready to explain MVC structure, bcrypt password hashing, access/refresh tokens, protected and role-based routes, Mongoose relationships and indexes, the leaderboard aggregation, Socket.IO room membership checks, timer reconciliation, and centralized error handling.
