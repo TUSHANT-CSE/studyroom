@@ -347,7 +347,7 @@ test('study stats calculate weekly, all-time, completed, and local-date streak t
 });
 
 test('study stats exclude zero-duration sessions from streaks and agree across weekly breakdowns', async () => {
-  const previousWeekTime = new Date(weekStart().getTime() - 60 * 60 * 1000);
+  const previousWeekTime = new Date(weekStart().getTime() - 25 * 60 * 60 * 1000);
   await StudySession.insertMany([
     {
       user: outsider.user._id,

@@ -3,19 +3,17 @@ services:
     name: studyroom-capstone
     runtime: node
     plan: free
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
+    buildCommand: npm ci --include=dev && npm run build && node scripts/prepare-mongo.mjs
+    startCommand: node scripts/start-render.mjs
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: 20.19.0
       - key: NODE_ENV
-        value: development
-      - key: MONGO_URI
-        value: memory
-      - key: JWT_ACCESS_SECRET
-        sync: false
-      - key: JWT_REFRESH_SECRET
-        sync: false
+        value: production
       - key: CLIENT_URL
-        sync: false
+        value: https://studyroom-capstone.onrender.com
+      - key: DEMO_PASSWORD
+        value: StudyRoom@2026
+      - key: BCRYPT_ROUNDS
+        value: 10

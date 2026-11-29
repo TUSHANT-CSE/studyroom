@@ -1,8 +1,22 @@
 # StudyRoom Deployment Guide
 
-The simplest capstone deployment is one Render web service plus a MongoDB Atlas database. Render builds the React client and serves it from the Express server, so the GitHub repository, API, Socket.IO connection, and live UI all work from one public URL.
+The repository includes two deployment modes:
 
-## 1. Create the MongoDB database
+- **Zero-credential capstone demo:** the included `render.yaml` runs Express in production mode through `scripts/start-render.mjs`, which starts MongoDB Memory Server and seeds the demo accounts. Data resets when the free service restarts or spins down.
+- **Persistent production:** use MongoDB Atlas, keep `NODE_ENV=production`, provide the database and JWT secrets described below, and use the normal `npm start` command.
+
+Render builds the React client and serves it from the Express server, so the GitHub repository, API, Socket.IO connection, and live UI all work from one public URL.
+
+## 1. Included live demo
+
+The approved capstone deployment is available at:
+
+- Live app: https://studyroom-capstone.onrender.com
+- GitHub: https://github.com/TUSHANT-CSE/studyroom
+
+The Blueprint installs development dependencies for the Vite build, caches the MongoDB Memory Server binary, and starts the production Express server through the demo launcher. The launcher seeds the documented demo accounts and serves the built React app. The health check is `/api/health`.
+
+## 2. Create a persistent MongoDB database
 
 1. Sign in to MongoDB Atlas and create a free cluster.
 2. Create a database user with a strong password.
@@ -12,19 +26,20 @@ The simplest capstone deployment is one Render web service plus a MongoDB Atlas 
 
 Never commit the connection string.
 
-## 2. Deploy the web service
+## 3. Deploy persistent production
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint** and connect the GitHub repository.
 3. Render detects `render.yaml`.
-4. Set these environment variables when prompted:
+4. Set the service start command to `npm start`, keep `NODE_ENV=production`, and set these environment variables:
 
    | Variable | Value |
    | --- | --- |
+   | `NODE_ENV` | `production` |
    | `MONGO_URI` | Your Atlas connection string |
    | `JWT_ACCESS_SECRET` | A long random secret |
    | `JWT_REFRESH_SECRET` | A different long random secret |
-   | `CLIENT_URL` | The Render service URL, added after the first deploy |
+   | `CLIENT_URL` | The exact Render service URL |
    | `APP_TIMEZONE` | Optional IANA timezone; defaults to `Asia/Kolkata` |
    | `DEMO_PASSWORD` | Optional; required only if seeding production demo data |
 
@@ -32,9 +47,9 @@ Never commit the connection string.
 6. Open the generated `https://...onrender.com` URL.
 7. Add that exact URL as `CLIENT_URL` and redeploy once if it was not available during the first deployment.
 
-The included build command installs workspace dependencies and builds React. The start command launches Express, which serves `client/dist` and the Socket.IO endpoint.
+The build command installs workspace development dependencies for Vite and builds React. The start command launches Express, which serves `client/dist` and the Socket.IO endpoint.
 
-## 3. Optional demo data
+## 4. Optional demo data
 
 Run the seed locally against the same MongoDB database with `MONGO_URI` and `DEMO_PASSWORD` set in `server/.env`:
 

@@ -64,6 +64,21 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 
 [Watch the 28-second StudyRoom capstone walkthrough](docs/studyroom-demo.mp4) — dashboard, live focus room, editorial history, Nova onboarding, and mobile layouts.
 
+## Live demo
+
+- **Live app:** https://studyroom-capstone.onrender.com
+- **GitHub:** https://github.com/TUSHANT-CSE/studyroom
+- **Light-beam hero:** [Open the interactive six-screen showcase](docs/studyroom-light-beam-hero.html)
+
+### Demo login
+
+| Role | Login ID | Password |
+| --- | --- | --- |
+| Host | `2501730294` | `StudyRoom@2026` |
+| Member | `2501730001` | `StudyRoom@2026` |
+
+The included Render Blueprint is configured as a zero-credential capstone demo and uses MongoDB Memory Server. Demo data resets when the free service restarts or spins down. For persistent production data, set `NODE_ENV=production` and provide a MongoDB Atlas `MONGO_URI`, both JWT secrets, and the exact deployed `CLIENT_URL`.
+
 ## Tech stack
 
 | Layer | Technology |
