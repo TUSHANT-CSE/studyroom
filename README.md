@@ -18,7 +18,7 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 
 ## Cinematic intro
 
-[![Watch the 28-second StudyRoom cinematic intro](docs/studyroom-light-hero-poster.jpg)](docs/studyroom-light-hero.mp4)
+[![Watch the 28-second StudyRoom cinematic intro](docs/studyroom-light-hero-poster.webp)](docs/studyroom-light-hero.mp4)
 
 [Watch the 28-second, 1080p cinematic intro](docs/studyroom-light-hero.mp4) and [view the corrected light-beam showcase source](docs/studyroom-light-beam-hero.html).
 
@@ -51,29 +51,42 @@ StudyRoom helps students focus together. Create a room, share its invite code, s
 
 ## Screenshots
 
+[![StudyRoom 1080p screenshot overview: desktop dashboard, live focus room, and mobile controls](docs/showcase/studyroom-screenshot-overview.jpg)](docs/showcase/studyroom-screenshot-overview.jpg)
+
+*Actual interface · 1920 × 1080 overview · Open the image for the full-resolution gallery.*
+
 | Desktop dashboard | Mobile dashboard |
 | --- | --- |
-| ![StudyRoom desktop dashboard](docs/dashboard-desktop.png) | ![StudyRoom mobile dashboard](docs/dashboard-mobile.png) |
+| ![StudyRoom desktop dashboard](docs/dashboard-desktop.webp) | ![StudyRoom mobile dashboard](docs/dashboard-mobile.webp) |
 
 | Desktop study room | Mobile study room |
 | --- | --- |
-| ![StudyRoom desktop room](docs/room-desktop.png) | ![StudyRoom mobile room](docs/room-mobile.png) |
+| ![StudyRoom desktop room](docs/room-desktop.webp) | ![StudyRoom mobile room](docs/room-mobile.webp) |
 
 | Desktop history | Mobile history |
 | --- | --- |
-| ![StudyRoom desktop history](docs/history-desktop.png) | ![StudyRoom mobile history](docs/history-mobile.png) |
+| ![StudyRoom desktop history](docs/history-desktop.webp) | ![StudyRoom mobile history](docs/history-mobile.webp) |
 
 | Focus toolkit | Mobile focus toolkit |
 | --- | --- |
-| ![StudyRoom focus toolkit](docs/focus-toolkit.png) | ![StudyRoom mobile focus toolkit](docs/focus-toolkit-mobile.png) |
+| ![StudyRoom focus toolkit](docs/focus-toolkit.webp) | ![StudyRoom mobile focus toolkit](docs/focus-toolkit-mobile.webp) |
 
 | Desktop haptic controls | Mobile haptic controls |
 | --- | --- |
-| ![StudyRoom haptic controls](docs/focus-haptics.png) | ![StudyRoom mobile haptic controls](docs/focus-haptics-mobile.png) |
+| ![StudyRoom haptic controls](docs/focus-haptics.webp) | ![StudyRoom mobile haptic controls](docs/focus-haptics-mobile.webp) |
 
 | Nova onboarding guide | Mobile split-screen room |
 | --- | --- |
-| ![Nova, the built-in StudyRoom guide](docs/nova-assistant.png) | ![StudyRoom mobile focus room](docs/room-mobile.png) |
+| ![Nova, the built-in StudyRoom guide](docs/nova-assistant.webp) | ![StudyRoom mobile focus room](docs/room-mobile.webp) |
+
+<details>
+<summary><strong>Sign-in preview</strong></summary>
+
+<br />
+
+![StudyRoom sign-in screen](docs/login-preview.webp)
+
+</details>
 
 ## Product walkthrough
 
