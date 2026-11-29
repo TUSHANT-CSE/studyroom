@@ -5,7 +5,16 @@
 **MERN Capstone Project 15 — Virtual Study Room**  
 **Tushant Yadav · Project ID 2501730294 · KR Mangalam University**
 
+[![Live demo](https://img.shields.io/badge/LIVE-Open%20StudyRoom-35a875?style=for-the-badge)](https://studyroom-gilt.vercel.app/login)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-Real%20time-010101?logo=socket.io&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-14%20passing-c8a96b)
+
 StudyRoom helps students focus together. Create a room, share its invite code, see who is online, follow a shared Pomodoro timer, chat briefly, and review weekly focus hours.
+
+**[Open the live app](https://studyroom-gilt.vercel.app/login)** · [Cinematic intro](#cinematic-intro) · [Demo login](#demo-login) · [Run locally](#run-locally-in-vs-code) · [Documentation](#documentation)
 
 ## Cinematic intro
 
